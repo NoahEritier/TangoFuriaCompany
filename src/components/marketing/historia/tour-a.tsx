@@ -3,8 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import { color, font } from "@/design/tokens";
 import { tourStops } from "@/content/history";
+import type { Locale } from "@/components/layout/nav-links";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
+
+const copy = {
+  es: {
+    eyebrow: "Gira internacional",
+    heading: "De Mar del Plata a dos continentes",
+    continents: "Continentes",
+    countries: "Países",
+    cities: "Ciudades",
+    mapTitle: "Mapa de gira",
+  },
+  en: {
+    eyebrow: "International tours",
+    heading: "From Mar del Plata to two continents",
+    continents: "Continents",
+    countries: "Countries",
+    cities: "Cities",
+    mapTitle: "Tour map",
+  },
+};
 
 /**
  * Dirección 1a — Noche. "Gira internacional": estadísticas calculadas a
@@ -12,7 +32,8 @@ import { Reveal } from "@/components/ui/reveal";
  * diseño) + el mapa interactivo (public/tour-map.html) + el listado de
  * ciudades. Sur América es la base de operaciones y no cuenta como
  * continente "de gira" — de ahí que continentes quede fijo en 2 (Asia,
- * por India, y Europa, por Polonia).
+ * por India, y Europa, por Polonia). El mapa embebido (tour-map.html) no
+ * está traducido — son nombres propios de ciudades, bajo impacto.
  *
  * El mapa embebido tiene un viewBox SVG fijo pensado para una columna de
  * ~1328px (mapa mundial a la izquierda + inset de Polonia a la derecha) y
@@ -22,13 +43,14 @@ import { Reveal } from "@/components/ui/reveal";
  * pensado para ese ancho — ver el query param `layout=mobile` en el iframe
  * y la rama correspondiente dentro del script D3.
  */
-export function TourA() {
+export function TourA({ locale = "es" }: { locale?: Locale }) {
+  const t = copy[locale];
   const countries = new Set(tourStops.map((s) => s.country)).size;
   const cities = new Set(tourStops.map((s) => s.city)).size;
   const stats = [
-    { value: "2", label: "Continentes" },
-    { value: String(countries), label: "Países" },
-    { value: String(cities), label: "Ciudades" },
+    { value: "2", label: t.continents },
+    { value: String(countries), label: t.countries },
+    { value: String(cities), label: t.cities },
   ];
 
   const mapRef = useRef<HTMLDivElement>(null);
@@ -49,7 +71,7 @@ export function TourA() {
       <div className="mx-auto max-w-[1320px]">
         <div className="md:flex md:items-end md:justify-between gap-16 mb-10">
           <div>
-            <Eyebrow>Gira internacional</Eyebrow>
+            <Eyebrow>{t.eyebrow}</Eyebrow>
             <h2
               style={{
                 margin: 0,
@@ -61,7 +83,7 @@ export function TourA() {
                 maxWidth: 720,
               }}
             >
-              De Mar del Plata a dos continentes
+              {t.heading}
             </h2>
           </div>
           <div className="grid grid-cols-3 gap-6 md:gap-11 mt-8">
@@ -80,7 +102,7 @@ export function TourA() {
           <div ref={mapRef} style={{ position: "relative", aspectRatio: mobileMap ? "400 / 650" : "1328 / 560" }}>
             <iframe
               src={`/tour-map.html?theme=dark${mobileMap ? "&layout=mobile" : ""}`}
-              title="Mapa de gira"
+              title={t.mapTitle}
               style={{ position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, background: "transparent" }}
             />
           </div>
@@ -90,10 +112,12 @@ export function TourA() {
           {tourStops.map((s, i) => (
             <Reveal key={s.city} delay={i * 70}>
               <div>
-                <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 19 }}>{s.city}</div>
-                <div style={{ marginTop: 6, fontFamily: font.body, fontSize: 12, lineHeight: 1.5, color: "rgba(243,237,228,.6)" }}>{s.note}</div>
+                <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 19 }}>{locale === "es" ? s.city : s.cityEn}</div>
+                <div style={{ marginTop: 6, fontFamily: font.body, fontSize: 12, lineHeight: 1.5, color: "rgba(243,237,228,.6)" }}>
+                  {locale === "es" ? s.note : s.noteEn}
+                </div>
                 <div style={{ marginTop: 2, fontFamily: font.body, fontSize: 11, lineHeight: 1.5, color: "rgba(243,237,228,.4)" }}>
-                  {s.country} · {s.year}
+                  {locale === "es" ? s.country : s.countryEn} · {s.year}
                 </div>
               </div>
             </Reveal>

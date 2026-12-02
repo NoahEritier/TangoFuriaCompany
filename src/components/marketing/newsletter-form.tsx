@@ -9,7 +9,19 @@ import { font } from "@/design/tokens";
  * usa lo mismo o un ESP de marketing tipo Mailchimp/Brevo). Submitting
  * solo confirma localmente, a propósito, hasta esa decisión.
  */
-export function NewsletterForm({ borderColor, textColor }: { borderColor: string; textColor: string }) {
+export function NewsletterForm({
+  borderColor,
+  textColor,
+  placeholder = "Tu email",
+  submitLabel = "Suscribirme",
+  sentLabel = "Listo",
+}: {
+  borderColor: string;
+  textColor: string;
+  placeholder?: string;
+  submitLabel?: string;
+  sentLabel?: string;
+}) {
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -22,7 +34,7 @@ export function NewsletterForm({ borderColor, textColor }: { borderColor: string
       <input
         type="email"
         required
-        placeholder="Tu email"
+        placeholder={placeholder}
         style={{
           flex: 1,
           minWidth: 0,
@@ -49,7 +61,7 @@ export function NewsletterForm({ borderColor, textColor }: { borderColor: string
           padding: "0 0 0 12px",
         }}
       >
-        {sent ? "Listo" : "Suscribirme"}
+        {sent ? sentLabel : submitLabel}
       </button>
     </form>
   );

@@ -1,10 +1,35 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { HeaderA } from "@/components/marketing/header-a";
 import { FooterA } from "@/components/marketing/footer-a";
+import { localeFromPathname } from "@/components/layout/nav-links";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { color, font } from "@/design/tokens";
 
+const copy = {
+  es: {
+    heading: "Esta página se fue de gira",
+    body: "No encontramos lo que buscabas. Volvé al inicio o mirá las próximas funciones.",
+    home: "Ir al inicio",
+    shows: "Ver espectáculos",
+  },
+  en: {
+    heading: "This page went on tour",
+    body: "We couldn't find what you were looking for. Head back home or check out upcoming shows.",
+    home: "Go home",
+    shows: "See shows",
+  },
+};
+
 export default function NotFound() {
+  const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
+  const t = copy[locale];
+  const homeHref = locale === "es" ? "/" : "/en";
+  const showsHref = locale === "es" ? "/espectaculos" : "/en/shows";
+
   return (
     <>
       <HeaderA />
@@ -23,14 +48,14 @@ export default function NotFound() {
             letterSpacing: "-.01em",
           }}
         >
-          Esta página se fue de gira
+          {t.heading}
         </h1>
         <p style={{ margin: "22px 0 34px", maxWidth: 480, fontFamily: font.body, fontSize: 16, lineHeight: 1.7, color: "rgba(243,237,228,.7)" }}>
-          No encontramos lo que buscabas. Volvé al inicio o mirá las próximas funciones.
+          {t.body}
         </p>
         <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
           <Link
-            href="/"
+            href={homeHref}
             style={{
               background: color.furia,
               color: color.hueso,
@@ -42,10 +67,10 @@ export default function NotFound() {
               padding: "16px 30px",
             }}
           >
-            Ir al inicio
+            {t.home}
           </Link>
           <Link
-            href="/espectaculos"
+            href={showsHref}
             style={{
               border: `1px solid ${color.hueso}`,
               color: color.hueso,
@@ -57,7 +82,7 @@ export default function NotFound() {
               padding: "16px 30px",
             }}
           >
-            Ver espectáculos
+            {t.shows}
           </Link>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/content/site";
+import type { Locale } from "@/components/layout/nav-links";
 
 /**
  * Seam de contacto de baja fricción, hermano de getTicketingCta (ver
@@ -9,10 +10,16 @@ import { siteConfig } from "@/content/site";
  */
 export type ContactCta = { mode: "whatsapp"; url: string; label: string } | { mode: "instagram"; url: string; label: string };
 
-export function getWhatsAppCta(message: string, label = "Escribir por WhatsApp"): ContactCta {
+const defaultLabels = {
+  es: { whatsapp: "Escribir por WhatsApp", instagram: "Consultar por Instagram" },
+  en: { whatsapp: "Message on WhatsApp", instagram: "Ask on Instagram" },
+};
+
+export function getWhatsAppCta(message: string, label?: string, locale: Locale = "es"): ContactCta {
   const number = siteConfig.contact.whatsapp;
+  const t = defaultLabels[locale];
   if (number) {
-    return { mode: "whatsapp", url: `https://wa.me/${number}?text=${encodeURIComponent(message)}`, label };
+    return { mode: "whatsapp", url: `https://wa.me/${number}?text=${encodeURIComponent(message)}`, label: label ?? t.whatsapp };
   }
-  return { mode: "instagram", url: siteConfig.social.instagram, label: "Consultar por Instagram" };
+  return { mode: "instagram", url: siteConfig.social.instagram, label: t.instagram };
 }

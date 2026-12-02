@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { color, font } from "@/design/tokens";
-import { navLinks } from "@/components/layout/nav-links";
+import { navLinksFor, routes, localeFromPathname } from "@/components/layout/nav-links";
 import { LangToggle } from "./lang-toggle";
 import { Logo } from "./logo";
 
@@ -13,10 +13,16 @@ import { Logo } from "./logo";
  * necessary adaptations for a real multi-page site (the mockup was a
  * single fixed-width canvas): a solid translucent backdrop instead of
  * fully transparent (so it stays legible on pages that open on a light
- * section), and a mobile menu.
+ * section), and a mobile menu. El idioma se detecta por la pathname
+ * (ver localeFromPathname) en vez de recibirse como prop — así header y
+ * footer no dependen de que cada page.tsx se acuerde de pasarlo.
  */
 export function HeaderA() {
   const pathname = usePathname();
+  const locale = localeFromPathname(pathname);
+  const links = navLinksFor(locale);
+  const ticketsHref = locale === "es" ? routes[1].es : routes[1].en;
+  const ticketsLabel = locale === "es" ? "Entradas" : "Tickets";
   const [open, setOpen] = useState(false);
 
   return (
@@ -36,10 +42,10 @@ export function HeaderA() {
       }}
       className="md:!px-14"
     >
-      <Logo size={27} />
+      <Logo size={27} href={locale === "es" ? "/" : "/en"} />
 
       <nav className="hidden xl:flex" style={{ gap: 28, fontSize: 12, letterSpacing: ".15em", textTransform: "uppercase" }}>
-        {navLinks.map((link) => {
+        {links.map((link) => {
           const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
             <Link
@@ -63,7 +69,7 @@ export function HeaderA() {
       <div className="hidden xl:flex" style={{ alignItems: "center", gap: 22 }}>
         <LangToggle borderColor="rgba(243,237,228,.3)" textColor={color.hueso} />
         <Link
-          href="/espectaculos"
+          href={ticketsHref}
           style={{
             border: `1px solid ${color.furia}`,
             padding: "11px 20px",
@@ -75,19 +81,19 @@ export function HeaderA() {
             background: color.furia,
           }}
         >
-          Entradas
+          {ticketsLabel}
         </Link>
       </div>
 
       <button
         type="button"
-        aria-label="Abrir menú"
+        aria-label={locale === "es" ? "Abrir menú" : "Open menu"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className="xl:hidden"
         style={{ color: color.hueso, background: "transparent", border: 0, fontFamily: font.nav, fontSize: 11, letterSpacing: ".2em", textTransform: "uppercase" }}
       >
-        {open ? "Cerrar" : "Menú"}
+        {open ? (locale === "es" ? "Cerrar" : "Close") : (locale === "es" ? "Menú" : "Menu")}
       </button>
 
       {open && (
@@ -104,7 +110,7 @@ export function HeaderA() {
             flexDirection: "column",
           }}
         >
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -121,11 +127,14 @@ export function HeaderA() {
               {link.label}
             </Link>
           ))}
+          <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
+            <LangToggle borderColor="rgba(243,237,228,.3)" textColor={color.hueso} />
+          </div>
           <Link
-            href="/espectaculos"
+            href={ticketsHref}
             onClick={() => setOpen(false)}
             style={{
-              marginTop: 20,
+              marginTop: 16,
               border: `1px solid ${color.furia}`,
               background: color.furia,
               padding: "13px 20px",
@@ -137,7 +146,7 @@ export function HeaderA() {
               color: color.hueso,
             }}
           >
-            Entradas
+            {ticketsLabel}
           </Link>
         </div>
       )}

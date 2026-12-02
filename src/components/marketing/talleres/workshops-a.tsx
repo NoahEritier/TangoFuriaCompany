@@ -1,17 +1,48 @@
 import { color, font } from "@/design/tokens";
 import { siteConfig } from "@/content/site";
 import { getWhatsAppCta } from "@/lib/contact";
+import type { Locale } from "@/components/layout/nav-links";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
 // Horarios reales de clase, provistos directamente por el cliente (no son
 // dato de prensa, pero tampoco están inventados).
-const schedule = [
-  { days: "Lunes, miércoles y viernes", time: "18:00", place: "Club Mitre" },
-  { days: "Sábados", time: "18:30", place: "Club Náutico" },
-  { days: "Martes · Tango Escenario", time: "17:00" },
-];
+const schedule = {
+  es: [
+    { days: "Lunes, miércoles y viernes", time: "18:00", place: "Club Mitre" },
+    { days: "Sábados", time: "18:30", place: "Club Náutico" },
+    { days: "Martes · Tango Escenario", time: "17:00" },
+  ],
+  en: [
+    { days: "Mondays, Wednesdays and Fridays", time: "6:00 PM", place: "Club Mitre" },
+    { days: "Saturdays", time: "6:30 PM", place: "Club Náutico" },
+    { days: "Tuesdays · Stage Tango", time: "5:00 PM" },
+  ],
+};
+
+const copy = {
+  es: {
+    eyebrow: "Talleres y formación · Mar del Plata",
+    heading: "Aprendé con quienes lo bailan cada noche",
+    body: "Masterclasses y talleres dictados por el elenco, formado en la escuela de Emmanuel Marín. Los mismos talleres que dimos en la gira por Polonia, ahora en Mar del Plata.",
+    whatsappMessage: "Hola, quiero consultar por los talleres de tango.",
+    whatsappLabel: "Consultar por WhatsApp",
+    schedule: "Horarios",
+    photo1: "Pies en el piso de madera",
+    photo2: "Clase en ronda, corrección de postura",
+  },
+  en: {
+    eyebrow: "Workshops & training · Mar del Plata",
+    heading: "Learn from those who dance it every night",
+    body: "Masterclasses and workshops taught by the cast, trained in Emmanuel Marín's school. The same workshops we gave on the Poland tour, now in Mar del Plata.",
+    whatsappMessage: "Hi, I'd like to ask about the tango workshops.",
+    whatsappLabel: "Message on WhatsApp",
+    schedule: "Schedule",
+    photo1: "Feet on the wooden floor",
+    photo2: "Class in a circle, posture correction",
+  },
+};
 
 /**
  * Dirección 1a — Noche. Sección "Talleres y formación" del handoff
@@ -20,11 +51,9 @@ const schedule = [
  * cliente), las otras dos son `<image-slot>` sin fotografía asignada
  * todavía.
  */
-export function WorkshopsA() {
-  const workshopsCta = getWhatsAppCta(
-    "Hola, quiero consultar por los talleres de tango.",
-    "Consultar por WhatsApp"
-  );
+export function WorkshopsA({ locale = "es" }: { locale?: Locale }) {
+  const t = copy[locale];
+  const workshopsCta = getWhatsAppCta(t.whatsappMessage, t.whatsappLabel, locale);
 
   return (
     <div className="grid md:grid-cols-2" style={{ background: color.noche, color: color.hueso }}>
@@ -34,7 +63,7 @@ export function WorkshopsA() {
       >
         <Reveal>
           <Eyebrow color={color.ambar} marginBottom={22}>
-            Talleres y formación · Mar del Plata
+            {t.eyebrow}
           </Eyebrow>
           <h1
             style={{
@@ -46,7 +75,7 @@ export function WorkshopsA() {
               letterSpacing: "-.01em",
             }}
           >
-            Aprendé con quienes lo bailan cada noche
+            {t.heading}
           </h1>
           <p
             style={{
@@ -58,8 +87,7 @@ export function WorkshopsA() {
               color: "rgba(243,237,228,.76)",
             }}
           >
-            Masterclasses y talleres dictados por el elenco, formado en la escuela de Emmanuel Marín.
-            Los mismos talleres que dimos en la gira por Polonia, ahora en Mar del Plata.
+            {t.body}
           </p>
           <div className="flex-wrap" style={{ display: "flex", alignItems: "center", gap: 30, marginTop: 40 }}>
             <a
@@ -95,10 +123,10 @@ export function WorkshopsA() {
             style={{ padding: "30px 26px", background: color.nocheDeep, border: "1px solid rgba(243,237,228,.12)" }}
           >
             <Eyebrow color={color.ambar} marginBottom={22}>
-              Horarios
+              {t.schedule}
             </Eyebrow>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              {schedule.map((item, i) => (
+              {schedule[locale].map((item, i) => (
                 <div
                   key={item.days}
                   style={{ padding: i === 0 ? "0 0 22px" : "22px 0", borderTop: i === 0 ? undefined : "1px solid rgba(243,237,228,.12)" }}
@@ -115,10 +143,10 @@ export function WorkshopsA() {
             </div>
           </div>
           <div className="relative aspect-square overflow-hidden">
-            <PlaceholderImage label="Pies en el piso de madera" dark fill />
+            <PlaceholderImage label={t.photo1} dark fill />
           </div>
           <div className="relative aspect-square overflow-hidden">
-            <PlaceholderImage label="Clase en ronda, corrección de postura" dark fill />
+            <PlaceholderImage label={t.photo2} dark fill />
           </div>
         </Reveal>
       </div>

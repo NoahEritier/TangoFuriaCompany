@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Archivo, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { HtmlLangSync } from "@/components/marketing/html-lang-sync";
 import "./globals.css";
 
 // Fuente de todos los títulos del sitio, hero incluido (font.display en
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <HtmlLangSync />
         {children}
         <Analytics />
         <SpeedInsights />

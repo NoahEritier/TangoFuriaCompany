@@ -8,11 +8,11 @@ import { color, font } from "@/design/tokens";
  * Noche es prácticamente ilegible (ver decisión de acentos). El rojo vive
  * en la línea inferior, que no necesita contraste de texto.
  */
-export function Logo({ size = 20, dark = true }: { size?: number; dark?: boolean }) {
+export function Logo({ size = 20, dark = true, href = "/" }: { size?: number; dark?: boolean; href?: string }) {
   const textColor = dark ? color.hueso : color.noche;
   return (
     <Link
-      href="/"
+      href={href}
       style={{
         display: "inline-flex",
         flexDirection: "column",

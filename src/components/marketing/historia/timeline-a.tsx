@@ -3,19 +3,43 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { color, font } from "@/design/tokens";
 import { milestones } from "@/content/history";
+import type { Locale } from "@/components/layout/nav-links";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { Reveal } from "@/components/ui/reveal";
 
-const monthNames = [
-  "enero", "febrero", "marzo", "abril", "mayo", "junio",
-  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
-];
+const monthNames = {
+  es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
+
+const copy = {
+  es: {
+    heading: "Historia",
+    subtitle: "Veinte años de trayectoria escénica en Mar del Plata, condensados en los hitos verificados de la compañía: torneos, estrenos, premios y las primeras giras internacionales.",
+    openLabel: "Archivo abierto · −",
+    closedLabel: "Archivo de prensa · +",
+    archiveLabel: "Archivo de prensa",
+    photoPending: "Foto de archivo — pendiente",
+    nodeAriaLabel: (year: string, title: string) => `Ver hito ${year}: ${title}`,
+  },
+  en: {
+    heading: "History",
+    subtitle: "Twenty years on stage in Mar del Plata, distilled into the company's verified milestones: championships, premieres, awards, and its first international tours.",
+    openLabel: "Archive open · −",
+    closedLabel: "Press archive · +",
+    archiveLabel: "Press archive",
+    photoPending: "Archive photo — pending",
+    nodeAriaLabel: (year: string, title: string) => `View milestone ${year}: ${title}`,
+  },
+};
 
 /** "2025-01-11" -> { year: "2025", precise: "11 de enero" }; "2020" -> { year: "2020", precise: null }. */
-function parseMilestoneDate(date: string): { year: string; precise: string | null } {
+function parseMilestoneDate(date: string, locale: Locale): { year: string; precise: string | null } {
+  const names = monthNames[locale];
   const [year, month, day] = date.split("-");
   if (!month) return { year, precise: null };
-  const monthName = monthNames[Number(month) - 1];
+  const monthName = names[Number(month) - 1];
+  if (locale === "en") return { year, precise: day ? `${monthName} ${Number(day)}` : monthName };
   return { year, precise: day ? `${Number(day)} de ${monthName}` : monthName };
 }
 
@@ -43,7 +67,8 @@ function getReducedMotionServer() {
  * que no se le asigna una foto real a un hito puntual sin confirmar con
  * el cliente a cuál corresponde.
  */
-export function TimelineA() {
+export function TimelineA({ locale = "es" }: { locale?: Locale }) {
+  const t = copy[locale];
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
@@ -75,7 +100,7 @@ export function TimelineA() {
 
   const total = milestones.length;
   const currentIndex = progress <= 0 ? 0 : Math.min(total, Math.max(1, Math.ceil(progress * total)));
-  const currentYear = parseMilestoneDate(milestones[Math.max(0, currentIndex - 1)].date).year;
+  const currentYear = parseMilestoneDate(milestones[Math.max(0, currentIndex - 1)].date, locale).year;
   const fillPercent = Math.round(progress * 100);
 
   function toggle(id: string) {
@@ -96,11 +121,10 @@ export function TimelineA() {
             color: color.noche,
           }}
         >
-          Historia
+          {t.heading}
         </h1>
         <p style={{ margin: "26px 0 0", maxWidth: 640, fontFamily: font.body, fontSize: 16, lineHeight: 1.7, color: "rgba(27,21,18,.65)" }}>
-          Veinte años de trayectoria escénica en Mar del Plata, condensados en los hitos verificados
-          de la compañía: torneos, estrenos, premios y las primeras giras internacionales.
+          {t.subtitle}
         </p>
 
         <div
@@ -157,8 +181,10 @@ export function TimelineA() {
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "clamp(40px, 5vw, 64px)" }}>
             {milestones.map((m, i) => {
               const isOdd = i % 2 === 0;
-              const { year, precise } = parseMilestoneDate(m.date);
+              const { year, precise } = parseMilestoneDate(m.date, locale);
               const isActive = activeId === m.id;
+              const title = locale === "es" ? m.title : m.titleEn;
+              const description = locale === "es" ? m.description : m.descriptionEn;
 
               const contentClass = `col-start-2 row-start-1 ${isOdd ? "md:col-start-1 md:text-right md:pr-7" : "md:col-start-3 md:pl-7"}`;
               const nodeColClass = `col-start-1 row-start-1 row-span-2 md:row-span-1 md:col-start-2 flex justify-center pt-1.5`;
@@ -206,13 +232,13 @@ export function TimelineA() {
                             transition: "color .25s",
                           }}
                         >
-                          {m.title}
+                          {title}
                         </div>
                         <p
                           className={isActive ? "" : "line-clamp-1"}
                           style={{ margin: "8px 0 0", fontFamily: font.body, fontSize: 14, lineHeight: 1.6, color: isActive ? "rgba(27,21,18,.75)" : "rgba(27,21,18,.5)" }}
                         >
-                          {m.description}
+                          {description}
                         </p>
                         <span
                           style={{
@@ -226,7 +252,7 @@ export function TimelineA() {
                             transition: "color .25s",
                           }}
                         >
-                          {isActive ? "Archivo abierto · −" : "Archivo de prensa · +"}
+                          {isActive ? t.openLabel : t.closedLabel}
                         </span>
                       </button>
                     </div>
@@ -234,7 +260,7 @@ export function TimelineA() {
                     <div className={nodeColClass} style={{ position: "relative", zIndex: 10 }}>
                       <button
                         type="button"
-                        aria-label={`Ver hito ${year}: ${m.title}`}
+                        aria-label={t.nodeAriaLabel(year, title)}
                         onClick={() => toggle(m.id)}
                         style={{
                           position: "relative",
@@ -277,10 +303,10 @@ export function TimelineA() {
                           <div style={{ background: "#EAE1D3", border: "1px solid rgba(27,21,18,.14)", padding: "10px 10px 12px", position: "relative" }}>
                             <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 2, background: color.furia }} />
                             <div style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden" }}>
-                              <PlaceholderImage fill dark={false} label="Foto de archivo — pendiente" className="grayscale sepia-[.15] contrast-110" />
+                              <PlaceholderImage fill dark={false} label={t.photoPending} className="grayscale sepia-[.15] contrast-110" />
                             </div>
                             <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontFamily: font.nav, fontSize: 9.5, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(27,21,18,.5)" }}>
-                              <span>Archivo de prensa</span>
+                              <span>{t.archiveLabel}</span>
                               <span style={{ color: color.estrella, fontVariantNumeric: "tabular-nums" }}>
                                 {String(i + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                               </span>

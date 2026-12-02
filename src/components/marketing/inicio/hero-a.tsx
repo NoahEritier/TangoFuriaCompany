@@ -3,7 +3,23 @@ import Link from "next/link";
 import { color, font } from "@/design/tokens";
 import { photo } from "@/design/images";
 import { siteConfig } from "@/content/site";
+import { routes, type Locale } from "@/components/layout/nav-links";
 import { Eyebrow } from "@/components/ui/eyebrow";
+
+const copy = {
+  es: {
+    eyebrow: (year: number) => `Temporada ${year} · Mar del Plata`,
+    alt: "Elenco de Tango Furia Company en escena",
+    body: "Tango escénico de cuerpo entero. Veinte años llevando el escenario argentino del Atlántico al mundo.",
+    cta: "Próximas funciones",
+  },
+  en: {
+    eyebrow: (year: number) => `${year} Season · Mar del Plata`,
+    alt: "Tango Furia Company cast on stage",
+    body: "Full-bodied stage tango. Twenty years taking Argentine theater from the Atlantic to the world.",
+    cta: "Upcoming shows",
+  },
+};
 
 /**
  * Dirección 1a — Noche. Hero full-bleed con overlay oscuro.
@@ -11,12 +27,15 @@ import { Eyebrow } from "@/components/ui/eyebrow";
  * esta foto) — se sacó la sección "Reel" separada que tenía el play
  * inerte porque este es el lugar donde va a terminar ese video.
  */
-export function HeroA() {
+export function HeroA({ locale = "es" }: { locale?: Locale }) {
+  const t = copy[locale];
+  const showsHref = locale === "es" ? routes[1].es : routes[1].en;
+
   return (
     <div style={{ position: "relative", height: "clamp(460px, 74vh, 720px)", overflow: "hidden" }}>
       <Image
         src={photo.ensembleBlackLiftsBrick}
-        alt="Elenco de Tango Furia Company en escena"
+        alt={t.alt}
         fill
         priority
         style={{ objectFit: "cover" }}
@@ -34,9 +53,7 @@ export function HeroA() {
         className="px-6 md:px-14 bottom-6 md:bottom-12"
         style={{ position: "absolute", left: 0, right: 0, animation: "tfRise 1.1s cubic-bezier(.2,.7,.2,1) both" }}
       >
-        <Eyebrow marginBottom={16}>
-          Temporada {siteConfig.venue.seasonYear} · Mar del Plata
-        </Eyebrow>
+        <Eyebrow marginBottom={16}>{t.eyebrow(siteConfig.venue.seasonYear)}</Eyebrow>
         <h1
           style={{
             margin: 0,
@@ -64,10 +81,10 @@ export function HeroA() {
               color: "rgba(243,237,228,.82)",
             }}
           >
-            Tango escénico de cuerpo entero. Veinte años llevando el escenario argentino del Atlántico al mundo.
+            {t.body}
           </p>
           <Link
-            href="/espectaculos"
+            href={showsHref}
             className="mt-5 md:mt-0 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.03] active:scale-[0.98]"
             style={{
               background: color.furia,
@@ -84,7 +101,7 @@ export function HeroA() {
               width: "fit-content",
             }}
           >
-            Próximas funciones
+            {t.cta}
           </Link>
         </div>
       </div>

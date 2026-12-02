@@ -7,18 +7,25 @@
  */
 import type { SeasonBlock } from "@/content/shows";
 import { siteConfig } from "@/content/site";
+import type { Locale } from "@/components/layout/nav-links";
 
 export type TicketingCta =
   | { mode: "buy"; url: string; label: string }
   | { mode: "instagram"; url: string; label: string };
 
-export function getTicketingCta(block: SeasonBlock): TicketingCta {
+const labels = {
+  es: { buy: "Comprar entradas", instagram: "Reservar por Instagram" },
+  en: { buy: "Buy tickets", instagram: "Reserve via Instagram" },
+};
+
+export function getTicketingCta(block: SeasonBlock, locale: Locale = "es"): TicketingCta {
+  const t = labels[locale];
   if (block.ticketingUrl) {
-    return { mode: "buy", url: block.ticketingUrl, label: "Comprar entradas" };
+    return { mode: "buy", url: block.ticketingUrl, label: t.buy };
   }
   return {
     mode: "instagram",
     url: siteConfig.social.instagram,
-    label: "Reservar por Instagram",
+    label: t.instagram,
   };
 }

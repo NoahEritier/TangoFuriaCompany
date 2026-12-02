@@ -5,20 +5,66 @@ import { color, font } from "@/design/tokens";
 import { getShows } from "@/lib/shows";
 import { siteConfig } from "@/content/site";
 import { getWhatsAppCta } from "@/lib/contact";
+import type { Locale } from "@/components/layout/nav-links";
 import { ExampleBadge } from "@/components/ui/placeholder-image";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+const copy = {
+  es: {
+    eyebrow: "Booking internacional",
+    heading: "Llevá Tango Furia a tu escenario",
+    castTbd: "Duración y elenco (a confirmar)",
+    directContact: "Contacto directo",
+    organization: "Organización",
+    contactName: "Nombre y cargo",
+    email: "Email",
+    location: "País y ciudad",
+    dates: "Fechas estimadas",
+    datesPlaceholder: "Ej. octubre 2026",
+    show: "Producción de interés",
+    tbd: "A definir",
+    details: "Sala, aforo y contexto",
+    sending: "Enviando…",
+    submit: "Solicitar propuesta",
+    thanks: "Gracias. Recibimos tu solicitud y te contactaremos a la brevedad.",
+    errorPrefix: "No pudimos enviar el formulario ahora.",
+    errorSuffix: "mientras lo resolvemos.",
+    whatsappMessage: "Hola, quiero consultar por una presentación de Tango Furia Company.",
+    whatsappLabel: "Consultar directo",
+  },
+  en: {
+    eyebrow: "International booking",
+    heading: "Bring Tango Furia to your stage",
+    castTbd: "Running time and cast (TBC)",
+    directContact: "Direct contact",
+    organization: "Organization",
+    contactName: "Name and role",
+    email: "Email",
+    location: "Country and city",
+    dates: "Estimated dates",
+    datesPlaceholder: "E.g. October 2026",
+    show: "Production of interest",
+    tbd: "Not sure yet",
+    details: "Venue, capacity and context",
+    sending: "Sending…",
+    submit: "Request a proposal",
+    thanks: "Thank you. We received your request and will get back to you shortly.",
+    errorPrefix: "We couldn't send the form right now.",
+    errorSuffix: "while we sort this out.",
+    whatsappMessage: "Hi, I'd like to ask about booking a Tango Furia Company performance.",
+    whatsappLabel: "Message us directly",
+  },
+};
+
 /** Booking, condensado dentro de Contacto — y reutilizado al final de Inicio. */
-export function BookingSectionA() {
+export function BookingSectionA({ locale = "es" }: { locale?: Locale }) {
   const shows = getShows();
+  const t = copy[locale];
   const [status, setStatus] = useState<Status>("idle");
-  const whatsapp = getWhatsAppCta(
-    "Hola, quiero consultar por una presentación de Tango Furia Company.",
-    "Consultar directo"
-  );
+  const whatsapp = getWhatsAppCta(t.whatsappMessage, t.whatsappLabel, locale);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -67,10 +113,10 @@ export function BookingSectionA() {
       <div className="px-6 md:px-14 lg:px-20 py-16 md:py-24" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 40 }}>
         <Reveal>
           <Eyebrow color="rgba(243,237,228,.6)" marginBottom={14}>
-            Booking internacional
+            {t.eyebrow}
           </Eyebrow>
           <h2 style={{ margin: 0, maxWidth: 420, fontFamily: font.display, fontWeight: 320, fontSize: "clamp(24px, 3.2vw, 34px)", lineHeight: 1.08, letterSpacing: "-.01em" }}>
-            Llevá Tango Furia a tu escenario
+            {t.heading}
           </h2>
         </Reveal>
 
@@ -79,18 +125,18 @@ export function BookingSectionA() {
             <div key={show.slug}>
               <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 19, lineHeight: 1.1 }}>{show.title}</div>
               <div style={{ marginTop: 5, fontFamily: font.body, fontSize: 12, color: "rgba(243,237,228,.6)" }}>
-                Duración y elenco (a confirmar)
+                {t.castTbd}
               </div>
             </div>
           ))}
           <div>
-            <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 19, lineHeight: 1.1 }}>Contacto directo</div>
+            <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 19, lineHeight: 1.1 }}>{t.directContact}</div>
             <div style={{ marginTop: 5, fontFamily: font.body, fontSize: 12, color: "rgba(243,237,228,.6)" }}>
               Instagram: {siteConfig.social.instagramHandle}
             </div>
             <div style={{ marginTop: 2, fontFamily: font.body, fontSize: 12, color: "rgba(243,237,228,.6)" }}>
               booking@tangofuria.com
-              <ExampleBadge />
+              <ExampleBadge locale={locale} />
             </div>
           </div>
         </div>
@@ -103,45 +149,45 @@ export function BookingSectionA() {
       >
         {status === "sent" ? (
           <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 26, lineHeight: 1.15 }}>
-            Gracias. Recibimos tu solicitud y te contactaremos a la brevedad.
+            {t.thanks}
           </div>
         ) : (
           <>
             <div className="grid sm:grid-cols-2" style={{ gap: 20 }}>
               <label style={labelStyle}>
-                Organización
+                {t.organization}
                 <input name="organization" required className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
-                Nombre y cargo
+                {t.contactName}
                 <input name="contactName" required className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
-                Email
+                {t.email}
                 <input name="email" type="email" required className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
-                País y ciudad
+                {t.location}
                 <input name="location" className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
-                Fechas estimadas
-                <input name="dates" placeholder="Ej. octubre 2026" className={inputClass} style={inputStyle} />
+                {t.dates}
+                <input name="dates" placeholder={t.datesPlaceholder} className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
-                Producción de interés
+                {t.show}
                 <select name="show" className={inputClass} style={inputStyle}>
                   {shows.map((show) => (
                     <option key={show.slug} style={{ color: color.noche }}>
                       {show.title}
                     </option>
                   ))}
-                  <option style={{ color: color.noche }}>A definir</option>
+                  <option style={{ color: color.noche }}>{t.tbd}</option>
                 </select>
               </label>
             </div>
             <label style={labelStyle}>
-              Sala, aforo y contexto
+              {t.details}
               <textarea name="details" rows={3} className={inputClass} style={{ ...inputStyle, lineHeight: 1.5, resize: "vertical" }} />
             </label>
             <button
@@ -163,15 +209,15 @@ export function BookingSectionA() {
                 opacity: status === "sending" ? 0.7 : 1,
               }}
             >
-              {status === "sending" ? "Enviando…" : "Solicitar propuesta"}
+              {status === "sending" ? t.sending : t.submit}
             </button>
             {status === "error" && (
               <div style={{ fontFamily: font.body, fontSize: 13, color: "#F3D9D9" }}>
-                No pudimos enviar el formulario ahora.{" "}
+                {t.errorPrefix}{" "}
                 <a href={whatsapp.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
                   {whatsapp.label}
                 </a>{" "}
-                mientras lo resolvemos.
+                {t.errorSuffix}
               </div>
             )}
           </>

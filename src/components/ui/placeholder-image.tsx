@@ -49,7 +49,7 @@ export function PlaceholderImage({
   );
 }
 
-export function ExampleBadge({ dark = true }: { dark?: boolean }) {
+export function ExampleBadge({ dark = true, locale = "es" }: { dark?: boolean; locale?: "es" | "en" }) {
   return (
     <span
       style={{
@@ -66,7 +66,7 @@ export function ExampleBadge({ dark = true }: { dark?: boolean }) {
         verticalAlign: "middle",
       }}
     >
-      Ejemplo
+      {locale === "es" ? "Ejemplo" : "Example"}
     </span>
   );
 }
