@@ -43,5 +43,9 @@ export const siteConfig = {
     // Pending: client to provide separate emails for prensa/booking vs. público general.
     generalNote: "Consultas generales por Instagram",
     pressBookingNote: "Prensa y booking: a confirmar con el cliente",
+    // Número de WhatsApp Business real, todavía sin confirmar — nunca
+    // inventar un número. Mientras sea null, getWhatsAppCta() (lib/contact.ts)
+    // cae al fallback de Instagram en vez de armar un link roto o falso.
+    whatsapp: null as string | null,
   },
 } as const;

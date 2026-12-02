@@ -17,7 +17,7 @@ export function CompanyA() {
     <div className="grid md:grid-cols-[.82fr_1fr]" style={{ background: color.noche }}>
       <div className="min-h-[300px] md:min-h-0 overflow-hidden" style={{ position: "relative" }}>
         <Image
-          src={photo.coupleDramatic}
+          src={photo.coupleWindowSeated}
           alt="Pareja en movimiento, Tango Furia Company"
           fill
           style={{ objectFit: "cover" }}

@@ -59,13 +59,20 @@ export const milestones: Milestone[] = [
     date: "2026-05-15",
     title: "Gira por Polonia",
     description:
-      "Salida desde el Hotel Hermitage de Mar del Plata hacia Łukowica, Varsovia, Cracovia y Kielce: funciones, milongas y masterclasses.",
+      "Salida desde el Hotel Hermitage de Mar del Plata hacia Łukowica, Varsovia, Cracovia y Kielce: funciones, milongas (entre ellas \"Noche de Invierno\" en Varsovia y \"La Primera Tanda\" en Cracovia) y masterclasses. Segunda gira internacional de Emmanuel Marín con su propia compañía — todo el elenco son ex alumnos suyos. Fuente: lacapitalmdp.com, 07/06/2026.",
   },
   {
     id: "embajada-2026",
     date: "2026-05-25",
     title: "Embajada Argentina en Varsovia",
     description: "Función especial por el 25 de mayo.",
+  },
+  {
+    id: "identidades-marplatenses-2026",
+    date: "2026",
+    title: "Distinción \"Identidades Marplatenses\"",
+    description:
+      "Reconocimiento por el aporte a la cultura local, confirmado junto con la Declaración de Interés Cultural. Fuente: lacapitalmdp.com, 07/06/2026.",
   },
 ];
 

@@ -21,4 +21,20 @@ export const photo = {
   embraceRedBrick: "/images/embrace-red-brick.jpg", // pareja central, abrazo dramático, luz roja
   ensembleBlueLift: "/images/ensemble-blue-lift.jpg", // elenco en escena, luz azul
   dipDramatic: "/images/dip-dramatic.jpg", // pareja sola, quebrada dramática, fondo negro
+
+  // Tercer lote (entregado 2026-12-02). Fotografía de calidad alta, sin
+  // metadatos de fecha/lugar/evento verificados — por eso se usan solo en
+  // secciones que no afirman un hito puntual (Instagram, reel, compañía).
+  // No se asignaron a Historia ni a Talleres: habría que confirmar con el
+  // cliente a qué hito o clase corresponde cada una antes de ponerle ese
+  // rótulo específico (ver AUDITORÍA — sección fotos).
+  coupleWindowGuitar: "/images/couple-window-guitar.webp", // pareja central, ventana, guitarra colgada
+  coupleWindowSeated: "/images/couple-window-seated.webp", // pareja sentada en el vano de la ventana
+  stageDipBrick: "/images/stage-dip-brick.webp", // pareja, quebrada, pared de ladrillo naranja, mesas rojas
+  ensemblePastelKicks: "/images/ensemble-pastel-kicks.webp", // elenco en escena, vestuario a cuadros/pastel, luz azul
+  ensembleBlackLiftsBrick: "/images/ensemble-black-lifts-brick.webp", // elenco grande, levantadas, pared de ladrillo roja
+  coupleEmbraceBlueCredit: "/images/couple-embrace-blue-credit.webp", // pareja, abrazo, luz azul — foto créditada "© Ximena Lawrie", mantener el crédito si se usa a pantalla completa
+  awardsCeremony: "/images/awards-ceremony.webp", // entrega de premio/distinción, salón de eventos
+  venueCrestPerformance: "/images/venue-crest-performance.webp", // elenco bailando, salón con escudo en la pared
+  venueCrestLineup: "/images/venue-crest-lineup.webp", // elenco en línea, saludo final, mismo salón con escudo
 } as const;

@@ -17,10 +17,21 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
   `${siteConfig.venue.name}, ${siteConfig.venue.address}`
 )}`;
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 /** Preguntas frecuentes + mapa. Sección secundaria de /contacto (el formulario va primero). */
 export function FaqA() {
   return (
     <div style={{ background: color.noche, color: color.hueso }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="px-6 md:px-14 lg:px-20 pt-16 pb-12 md:pt-20 md:pb-16">
         <div className="mx-auto max-w-[1320px]">
           <Eyebrow marginBottom={14}>Antes de venir</Eyebrow>

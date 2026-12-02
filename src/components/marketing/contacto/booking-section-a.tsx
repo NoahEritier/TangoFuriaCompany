@@ -4,18 +4,38 @@ import { useState, type FormEvent } from "react";
 import { color, font } from "@/design/tokens";
 import { getShows } from "@/lib/shows";
 import { siteConfig } from "@/content/site";
+import { getWhatsAppCta } from "@/lib/contact";
 import { ExampleBadge } from "@/components/ui/placeholder-image";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 /** Booking, condensado dentro de Contacto — y reutilizado al final de Inicio. */
 export function BookingSectionA() {
   const shows = getShows();
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const whatsapp = getWhatsAppCta(
+    "Hola, quiero consultar por una presentación de Tango Furia Company.",
+    "Consultar directo"
+  );
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    setStatus("sending");
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      setStatus(res.ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
   const labelStyle = {
@@ -81,7 +101,7 @@ export function BookingSectionA() {
         className="px-6 md:px-14 lg:px-20 py-16 md:py-24"
         style={{ background: "rgba(27,21,18,.22)", display: "flex", flexDirection: "column", gap: 20 }}
       >
-        {sent ? (
+        {status === "sent" ? (
           <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 26, lineHeight: 1.15 }}>
             Gracias. Recibimos tu solicitud y te contactaremos a la brevedad.
           </div>
@@ -90,27 +110,27 @@ export function BookingSectionA() {
             <div className="grid sm:grid-cols-2" style={{ gap: 20 }}>
               <label style={labelStyle}>
                 Organización
-                <input required className={inputClass} style={inputStyle} />
+                <input name="organization" required className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
                 Nombre y cargo
-                <input required className={inputClass} style={inputStyle} />
+                <input name="contactName" required className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
                 Email
-                <input type="email" required className={inputClass} style={inputStyle} />
+                <input name="email" type="email" required className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
                 País y ciudad
-                <input className={inputClass} style={inputStyle} />
+                <input name="location" className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
                 Fechas estimadas
-                <input placeholder="Ej. octubre 2026" className={inputClass} style={inputStyle} />
+                <input name="dates" placeholder="Ej. octubre 2026" className={inputClass} style={inputStyle} />
               </label>
               <label style={labelStyle}>
                 Producción de interés
-                <select className={inputClass} style={inputStyle}>
+                <select name="show" className={inputClass} style={inputStyle}>
                   {shows.map((show) => (
                     <option key={show.slug} style={{ color: color.noche }}>
                       {show.title}
@@ -122,10 +142,11 @@ export function BookingSectionA() {
             </div>
             <label style={labelStyle}>
               Sala, aforo y contexto
-              <textarea rows={3} className={inputClass} style={{ ...inputStyle, lineHeight: 1.5, resize: "vertical" }} />
+              <textarea name="details" rows={3} className={inputClass} style={{ ...inputStyle, lineHeight: 1.5, resize: "vertical" }} />
             </label>
             <button
               type="submit"
+              disabled={status === "sending"}
               className="sm:w-fit transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98]"
               style={{
                 background: color.hueso,
@@ -137,12 +158,22 @@ export function BookingSectionA() {
                 letterSpacing: ".18em",
                 textTransform: "uppercase",
                 padding: "18px 36px",
-                cursor: "pointer",
+                cursor: status === "sending" ? "wait" : "pointer",
                 width: "100%",
+                opacity: status === "sending" ? 0.7 : 1,
               }}
             >
-              Solicitar propuesta
+              {status === "sending" ? "Enviando…" : "Solicitar propuesta"}
             </button>
+            {status === "error" && (
+              <div style={{ fontFamily: font.body, fontSize: 13, color: "#F3D9D9" }}>
+                No pudimos enviar el formulario ahora.{" "}
+                <a href={whatsapp.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>
+                  {whatsapp.label}
+                </a>{" "}
+                mientras lo resolvemos.
+              </div>
+            )}
           </>
         )}
       </form>

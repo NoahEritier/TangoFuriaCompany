@@ -1,6 +1,7 @@
 import { color, font } from "@/design/tokens";
 import { getSeasonBlocks, getShow } from "@/lib/shows";
 import { getTicketingCta } from "@/lib/ticketing";
+import { getWhatsAppCta } from "@/lib/contact";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -13,6 +14,10 @@ import { Reveal } from "@/components/ui/reveal";
  */
 export function SeasonA() {
   const blocks = getSeasonBlocks();
+  const seasonCta = getWhatsAppCta(
+    "Hola, quiero saber cuándo son las próximas funciones de Tango Furia.",
+    "Avisenme cuando haya fecha"
+  );
 
   return (
     <div className="px-6 md:px-14 lg:px-20 pt-20 pb-24 md:pt-28 md:pb-32" style={{ background: color.noche }}>
@@ -24,6 +29,40 @@ export function SeasonA() {
           </h2>
         </div>
 
+        {blocks.length === 0 ? (
+          <Reveal>
+            <div
+              className="px-6 py-14 sm:px-10"
+              style={{ border: `1px solid ${color.furia}`, maxWidth: 560 }}
+            >
+              <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 22, lineHeight: 1.2, color: color.hueso }}>
+                Próxima temporada: fechas a confirmar
+              </div>
+              <p style={{ margin: "14px 0 24px", fontFamily: font.body, fontSize: 14.5, lineHeight: 1.6, color: "rgba(243,237,228,.6)" }}>
+                La compañía ya se presentó varias veces en el Teatro Municipal Colón este año. En cuanto el teatro confirme el próximo calendario, lo vas a ver acá primero.
+              </p>
+              <a
+                href={seasonCta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3.5 inline-block transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98]"
+                style={{
+                  border: `1px solid ${color.furia}`,
+                  background: color.furia,
+                  fontFamily: font.nav,
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  letterSpacing: ".18em",
+                  textTransform: "uppercase",
+                  color: color.hueso,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {seasonCta.label}
+              </a>
+            </div>
+          </Reveal>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ borderTop: `1px solid ${color.furia}`, borderBottom: `1px solid ${color.furia}` }}>
           {blocks.map((block, i) => {
             const show = getShow(block.showSlug);
@@ -77,6 +116,7 @@ export function SeasonA() {
             );
           })}
         </div>
+        )}
       </div>
     </div>
   );

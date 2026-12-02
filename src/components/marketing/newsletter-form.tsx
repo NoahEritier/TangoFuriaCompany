@@ -4,8 +4,10 @@ import { useState, type FormEvent } from "react";
 import { font } from "@/design/tokens";
 
 /**
- * UI only — no email provider wired up yet (Mailchimp/Brevo/etc. is a
- * pending decision). Submitting just confirms locally.
+ * UI only — todavía no se decide proveedor de email para el newsletter
+ * (Resend ya está integrado para booking; falta decidir si el newsletter
+ * usa lo mismo o un ESP de marketing tipo Mailchimp/Brevo). Submitting
+ * solo confirma localmente, a propósito, hasta esa decisión.
  */
 export function NewsletterForm({ borderColor, textColor }: { borderColor: string; textColor: string }) {
   const [sent, setSent] = useState(false);

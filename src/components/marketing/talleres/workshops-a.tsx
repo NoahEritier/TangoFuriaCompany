@@ -1,6 +1,7 @@
 import { color, font } from "@/design/tokens";
 import { siteConfig } from "@/content/site";
-import { PlaceholderImage, ExampleBadge } from "@/components/ui/placeholder-image";
+import { getWhatsAppCta } from "@/lib/contact";
+import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -20,6 +21,11 @@ const schedule = [
  * todavía.
  */
 export function WorkshopsA() {
+  const workshopsCta = getWhatsAppCta(
+    "Hola, quiero consultar por los talleres de tango.",
+    "Consultar por WhatsApp"
+  );
+
   return (
     <div className="grid md:grid-cols-2" style={{ background: color.noche, color: color.hueso }}>
       <div
@@ -57,7 +63,7 @@ export function WorkshopsA() {
           </p>
           <div className="flex-wrap" style={{ display: "flex", alignItems: "center", gap: 30, marginTop: 40 }}>
             <a
-              href={siteConfig.social.instagram}
+              href={workshopsCta.url}
               target="_blank"
               rel="noopener noreferrer"
               className="transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98]"
@@ -74,15 +80,11 @@ export function WorkshopsA() {
                 whiteSpace: "nowrap",
               }}
             >
-              Consultar por Instagram
+              {workshopsCta.label}
             </a>
             <div style={{ fontFamily: font.body, fontSize: 13.5, color: "rgba(243,237,228,.6)" }}>
               {siteConfig.social.instagramHandle}
             </div>
-          </div>
-          <div style={{ marginTop: 26, fontFamily: font.body, fontSize: 13, color: "rgba(243,237,228,.4)" }}>
-            talleres@tangofuria.com · WhatsApp +54 223 000 0000
-            <ExampleBadge />
           </div>
         </Reveal>
       </div>

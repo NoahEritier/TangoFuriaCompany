@@ -5,11 +5,14 @@ import { FaqA } from "@/components/marketing/contacto/faq-a";
 import { BookingSectionA } from "@/components/marketing/contacto/booking-section-a";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { color, font } from "@/design/tokens";
+import { photo } from "@/design/images";
+import { pageOgImage } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Contacto",
   description:
     "Preguntas frecuentes, ubicación del Teatro Municipal Colón y booking internacional de Tango Furia Company.",
+  ...pageOgImage(photo.stageDipBrick, "Tango Furia Company en escena"),
 };
 
 export default function ContactoPage() {

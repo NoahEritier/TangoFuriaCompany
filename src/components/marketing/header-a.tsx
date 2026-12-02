@@ -28,6 +28,7 @@ export function HeaderA() {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
+        gap: 20,
         padding: "26px 24px",
         background: "rgba(27,21,18,.88)",
         backdropFilter: "blur(10px)",
@@ -37,7 +38,7 @@ export function HeaderA() {
     >
       <Logo size={27} />
 
-      <nav className="hidden lg:flex" style={{ gap: 28, fontSize: 12, letterSpacing: ".15em", textTransform: "uppercase" }}>
+      <nav className="hidden xl:flex" style={{ gap: 28, fontSize: 12, letterSpacing: ".15em", textTransform: "uppercase" }}>
         {navLinks.map((link) => {
           const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
@@ -59,7 +60,7 @@ export function HeaderA() {
         })}
       </nav>
 
-      <div className="hidden lg:flex" style={{ alignItems: "center", gap: 22 }}>
+      <div className="hidden xl:flex" style={{ alignItems: "center", gap: 22 }}>
         <LangToggle borderColor="rgba(243,237,228,.3)" textColor={color.hueso} />
         <Link
           href="/espectaculos"
@@ -83,7 +84,7 @@ export function HeaderA() {
         aria-label="Abrir menú"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="lg:hidden"
+        className="xl:hidden"
         style={{ color: color.hueso, background: "transparent", border: 0, fontFamily: font.nav, fontSize: 11, letterSpacing: ".2em", textTransform: "uppercase" }}
       >
         {open ? "Cerrar" : "Menú"}
@@ -91,7 +92,7 @@ export function HeaderA() {
 
       {open && (
         <div
-          className="lg:hidden"
+          className="xl:hidden"
           style={{
             position: "absolute",
             top: "100%",

@@ -23,7 +23,7 @@ export function ReelA() {
             style={{ position: "relative", aspectRatio: "16 / 9", overflow: "hidden", boxShadow: "0 50px 110px rgba(0,0,0,.65)" }}
           >
             <Image
-              src={photo.vintageLineRedBrick}
+              src={photo.stageDipBrick}
               alt="La compañía en escena"
               fill
               className="transition-transform duration-700 ease-out group-hover:scale-[1.04]"

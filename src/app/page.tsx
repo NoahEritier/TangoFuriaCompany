@@ -4,7 +4,7 @@ import { HeroA } from "@/components/marketing/inicio/hero-a";
 import { RepertoireA } from "@/components/marketing/inicio/repertoire-a";
 import { ReelA } from "@/components/marketing/inicio/reel-a";
 import { CompanyA } from "@/components/marketing/inicio/company-a";
-import { InstagramA } from "@/components/marketing/inicio/instagram-a";
+import { GalleryA } from "@/components/marketing/inicio/gallery-a";
 import { BookingSectionA } from "@/components/marketing/contacto/booking-section-a";
 
 export default function Home() {
@@ -15,7 +15,7 @@ export default function Home() {
       <RepertoireA />
       <ReelA />
       <CompanyA />
-      <InstagramA />
+      <GalleryA />
       <BookingSectionA />
       <FooterA />
     </>

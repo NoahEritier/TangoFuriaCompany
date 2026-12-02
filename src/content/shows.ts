@@ -49,37 +49,10 @@ export type SeasonBlock = {
   ticketingUrl: string | null;
 };
 
-// Recurring monthly season at Teatro Municipal Colón — confirmed for
-// mayo/junio/julio 2026 by press, exact calendar days not yet public.
-export const seasonBlocks: SeasonBlock[] = [
-  {
-    id: "2026-05",
-    showSlug: "tango-furia",
-    month: "Mayo",
-    year: 2026,
-    venue: "Teatro Municipal Colón",
-    address: "Hipólito Yrigoyen 1665, Mar del Plata",
-    exactDates: null,
-    ticketingUrl: null,
-  },
-  {
-    id: "2026-06",
-    showSlug: "tango-furia",
-    month: "Junio",
-    year: 2026,
-    venue: "Teatro Municipal Colón",
-    address: "Hipólito Yrigoyen 1665, Mar del Plata",
-    exactDates: null,
-    ticketingUrl: null,
-  },
-  {
-    id: "2026-07",
-    showSlug: "tango-furia",
-    month: "Julio",
-    year: 2026,
-    venue: "Teatro Municipal Colón",
-    address: "Hipólito Yrigoyen 1665, Mar del Plata",
-    exactDates: null,
-    ticketingUrl: null,
-  },
-];
+// Mayo/junio/julio 2026 (y, según prensa, también agosto) ya se hicieron
+// — ver lacapitalmdp.com, notas de 07/06/2026 y 13/08/2026. Sin fecha
+// confirmada de la próxima temporada: se deja vacío a propósito en vez de
+// mostrar meses pasados como "próximas funciones". SeasonA.tsx renderiza
+// un estado vacío honesto cuando este array está así. En cuanto el teatro
+// confirme el calendario siguiente, se carga acá.
+export const seasonBlocks: SeasonBlock[] = [];
