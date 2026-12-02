@@ -36,3 +36,18 @@ a {
     opacity: 1;
   }
 }
+
+@keyframes tfNodePulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}

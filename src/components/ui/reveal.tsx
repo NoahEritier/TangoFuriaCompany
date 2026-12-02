@@ -27,13 +27,16 @@ export function Reveal({
   delay = 0,
   className,
   style,
+  as: Tag = "div",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
   style?: CSSProperties;
+  /** Elemento a renderizar — "li" cuando Reveal envuelve un ítem de <ol>/<ul>, ya que un <div> no puede ir directo adentro de esos. */
+  as?: "div" | "li";
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getReducedMotionServer);
 
@@ -56,8 +59,8 @@ export function Reveal({
   const shown = reducedMotion || visible;
 
   return (
-    <div
-      ref={ref}
+    <Tag
+      ref={ref as never}
       className={className}
       style={{
         ...style,
@@ -69,6 +72,6 @@ export function Reveal({
       }}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
