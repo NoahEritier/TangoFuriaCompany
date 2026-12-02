@@ -2,12 +2,18 @@ import { Resend } from "resend";
 
 /**
  * Único punto de envío de email del sitio. Sin RESEND_API_KEY configurada
- * (no hay una real todavía — pendiente de que el cliente cree la cuenta y
- * verifique el dominio tangofuriacompany.com en Resend), devuelve un error
- * explícito en vez de simular un envío exitoso. El formulario de origen
- * debe mostrar ese error al usuario, no un "listo" falso.
+ * (no hay una real todavía — pendiente de que el cliente cree la cuenta),
+ * devuelve un error explícito en vez de simular un envío exitoso. El
+ * formulario de origen debe mostrar ese error al usuario, no un "listo" falso.
+ *
+ * FROM: por defecto usa el remitente de prueba de Resend
+ * (onboarding@resend.dev), que funciona sin verificar ningún dominio —
+ * así arranca hoy mismo. Apenas el dominio tangofuriacompany.com esté
+ * verificado en Resend, definir RESEND_FROM_EMAIL (ej.
+ * "Tango Furia Company <web@tangofuriacompany.com>") y queda definitivo,
+ * sin tocar código.
  */
-const FROM = "Tango Furia Company <web@tangofuriacompany.com>";
+const FROM = process.env.RESEND_FROM_EMAIL ?? "Tango Furia Company <onboarding@resend.dev>";
 const BOOKING_TO = process.env.BOOKING_NOTIFY_EMAIL ?? "booking@tangofuriacompany.com";
 
 export type SendResult = { ok: true } | { ok: false; error: string };

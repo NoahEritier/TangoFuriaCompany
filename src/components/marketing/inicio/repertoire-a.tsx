@@ -6,8 +6,8 @@ import { getShows } from "@/lib/shows";
 import { Reveal } from "@/components/ui/reveal";
 
 const cardImages: Record<string, string> = {
-  "tango-furia": photo.ensembleGreenFormal,
-  eterno: photo.onStageBluePyramid,
+  "tango-furia": photo.stageDipBrick,
+  eterno: photo.venueCrestPerformance,
 };
 
 const cardTag: Record<string, string> = {

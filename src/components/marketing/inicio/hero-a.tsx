@@ -5,12 +5,17 @@ import { photo } from "@/design/images";
 import { siteConfig } from "@/content/site";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
-/** Dirección 1a — Noche. Hero full-bleed con overlay oscuro. */
+/**
+ * Dirección 1a — Noche. Hero full-bleed con overlay oscuro.
+ * Pendiente: el cliente va a sumar un video para este fondo (reemplazando
+ * esta foto) — se sacó la sección "Reel" separada que tenía el play
+ * inerte porque este es el lugar donde va a terminar ese video.
+ */
 export function HeroA() {
   return (
     <div style={{ position: "relative", height: "clamp(460px, 74vh, 720px)", overflow: "hidden" }}>
       <Image
-        src={photo.ensembleStudioLift}
+        src={photo.ensembleBlackLiftsBrick}
         alt="Elenco de Tango Furia Company en escena"
         fill
         priority

@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     siteName: "Tango Furia Company",
     title: "Tango Furia Company",
     description,
-    images: [{ url: "/images/Tango-Furia-1.webp", width: 1200, height: 800, alt: "Elenco de Tango Furia Company en escena" }],
+    images: [{ url: "/images/ensemble-black-lifts-brick.webp", width: 1200, height: 800, alt: "Elenco de Tango Furia Company en escena" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Tango Furia Company",
     description,
-    images: ["/images/Tango-Furia-1.webp"],
+    images: ["/images/ensemble-black-lifts-brick.webp"],
   },
 };
 

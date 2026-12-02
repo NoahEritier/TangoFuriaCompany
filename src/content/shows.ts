@@ -49,10 +49,52 @@ export type SeasonBlock = {
   ticketingUrl: string | null;
 };
 
-// Mayo/junio/julio 2026 (y, según prensa, también agosto) ya se hicieron
-// — ver lacapitalmdp.com, notas de 07/06/2026 y 13/08/2026. Sin fecha
-// confirmada de la próxima temporada: se deja vacío a propósito en vez de
-// mostrar meses pasados como "próximas funciones". SeasonA.tsx renderiza
-// un estado vacío honesto cuando este array está así. En cuanto el teatro
-// confirme el calendario siguiente, se carga acá.
+// Sin fecha confirmada de la próxima temporada: se deja vacío a propósito
+// en vez de mostrar meses ya pasados como "próximas funciones". SeasonA.tsx
+// renderiza un estado vacío honesto cuando este array está así — las
+// funciones que SÍ ya pasaron van en `recentShows`, abajo. En cuanto el
+// teatro confirme el próximo calendario, se carga acá.
 export const seasonBlocks: SeasonBlock[] = [];
+
+export type RecentShow = {
+  id: string;
+  date: string; // ISO date, o "YYYY-MM" cuando la nota de prensa no da el día exacto
+  showSlug: string;
+  note: string;
+  sourceUrl: string;
+};
+
+// Funciones ya realizadas en el Teatro Municipal Colón durante 2026,
+// confirmadas por prensa (La Capital de Mar del Plata) — ver lib/press.ts
+// para las notas completas. Días exactos marcados como inferidos ("~") en
+// `note` cuando la nota solo decía "este domingo" sin fecha en el texto.
+export const recentShows: RecentShow[] = [
+  {
+    id: "2026-05-03",
+    date: "2026-05-03",
+    showSlug: "tango-furia",
+    note: "Función previa a la partida hacia la gira por Polonia, con la voz en vivo de Anastasia Romanova.",
+    sourceUrl: "https://www.lacapitalmdp.com/ultimo-show-de-tango-furia-antes-de-su-gira-por-polonia/",
+  },
+  {
+    id: "2026-06-12",
+    date: "2026-06-12",
+    showSlug: "tango-furia",
+    note: "Función especial de regreso de la gira por Polonia, con más de 30 artistas en escena.",
+    sourceUrl: "https://www.lacapitalmdp.com/fue-emocionante-ver-como-el-tango-genera-la-misma-pasion-y-conexion/",
+  },
+  {
+    id: "2026-07",
+    date: "2026-07",
+    showSlug: "tango-furia",
+    note: "Función entre lo tradicional y lo contemporáneo del género, con versiones electrónicas (fecha exacta de julio sin confirmar).",
+    sourceUrl: "https://www.lacapitalmdp.com/tango-furia-nueva-funcion-entre-la-tradicion-y-lo-contemporaneo-del-genero/",
+  },
+  {
+    id: "2026-08",
+    date: "2026-08",
+    showSlug: "tango-furia",
+    note: "Función con más de diez cambios de vestuario y diseño de luces de Juan Manuel Alías (fecha exacta de agosto sin confirmar).",
+    sourceUrl: "https://www.lacapitalmdp.com/nueva-oportunidad-para-disfrutar-el-virtuosismo-de-tango-furia/",
+  },
+];

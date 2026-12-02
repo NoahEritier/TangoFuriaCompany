@@ -1,19 +1,33 @@
 import { color, font } from "@/design/tokens";
-import { getSeasonBlocks, getShow } from "@/lib/shows";
+import { getSeasonBlocks, getShow, getRecentShows } from "@/lib/shows";
 import { getTicketingCta } from "@/lib/ticketing";
 import { getWhatsAppCta } from "@/lib/contact";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
+
+const monthNames = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+function formatRecentDate(iso: string): string {
+  const parts = iso.split("-").map(Number);
+  if (parts.length === 2) return `${monthNames[parts[1] - 1]} de ${parts[0]}`;
+  return `${parts[2]} de ${monthNames[parts[1] - 1]} de ${parts[0]}`;
+}
 
 /**
  * Dirección 1a — Noche. Una columna por mes de temporada (getSeasonBlocks()),
  * separadas por líneas verticales en vez de filas apiladas con líneas
  * horizontales. exactDates es null hasta que el cliente confirme el
  * calendario — nunca se inventa un día puntual, solo se muestra la nota
- * "a confirmar".
+ * "a confirmar". "Funciones recientes" (getRecentShows) son funciones ya
+ * pasadas, confirmadas por prensa — sirven de prueba de actividad mientras
+ * no hay próxima fecha confirmada.
  */
 export function SeasonA() {
   const blocks = getSeasonBlocks();
+  const recent = getRecentShows();
   const seasonCta = getWhatsAppCta(
     "Hola, quiero saber cuándo son las próximas funciones de Tango Furia.",
     "Avisenme cuando haya fecha"
@@ -28,6 +42,34 @@ export function SeasonA() {
             Funciones por mes
           </h2>
         </div>
+
+        {recent.length > 0 && (
+          <Reveal>
+            <div style={{ marginBottom: 56, maxWidth: 900 }}>
+              <div style={{ fontFamily: font.nav, fontSize: 11, letterSpacing: ".2em", textTransform: "uppercase", color: color.ambar, marginBottom: 18 }}>
+                Funciones recientes
+              </div>
+              <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                {recent.map((show) => (
+                  <a
+                    key={show.id}
+                    href={show.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block transition-opacity duration-300 hover:opacity-75"
+                  >
+                    <div style={{ fontFamily: font.display, fontWeight: 320, fontSize: 17, color: color.hueso }}>
+                      {formatRecentDate(show.date)}
+                    </div>
+                    <p style={{ margin: "6px 0 0", fontFamily: font.body, fontSize: 13.5, lineHeight: 1.55, color: "rgba(243,237,228,.6)" }}>
+                      {show.note}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        )}
 
         {blocks.length === 0 ? (
           <Reveal>

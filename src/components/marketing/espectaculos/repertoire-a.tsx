@@ -8,8 +8,8 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
 const cardImages: Record<string, string> = {
-  "tango-furia": photo.ensembleGreenFormal,
-  eterno: photo.onStageBluePyramid,
+  "tango-furia": photo.stageDipBrick,
+  eterno: photo.venueCrestPerformance,
 };
 
 const kindLabel: Record<Show["kind"], string> = {

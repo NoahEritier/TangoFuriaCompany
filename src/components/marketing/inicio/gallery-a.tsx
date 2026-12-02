@@ -5,27 +5,34 @@ import { siteConfig } from "@/content/site";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
-const tiles: { src: string; alt: string }[] = [
-  { src: photo.coupleWindowGuitar, alt: "Pareja principal en una escena de estudio" },
-  { src: photo.onStageBluePyramid, alt: "Elenco en escena, formación piramidal con luz azul" },
-  { src: photo.dipDramatic, alt: "Pareja en una quebrada dramática" },
-  { src: photo.ensembleBlackLiftsBrick, alt: "Elenco completo en escena, levantadas, pared de ladrillo" },
-  { src: photo.vintageLinePastel, alt: "Número de época con vestuario pastel" },
-  { src: photo.venueCrestPerformance, alt: "La compañía bailando en una presentación en vivo" },
-  { src: photo.coupleEmbraceBlueCredit, alt: "Pareja en un abrazo dramático, luz azul" },
-  { src: photo.awardsCeremony, alt: "Entrega de un premio a la compañía" },
-  { src: photo.stageDipBrick, alt: "Pareja en escena, pared de ladrillo y mesas de cabaret" },
-  { src: photo.ensemblePastelKicks, alt: "Elenco en movimiento, vestuario a cuadros y pastel" },
-  { src: photo.coupleWindowSeated, alt: "Pareja sentada en el vano de una ventana" },
-  { src: photo.venueCrestLineup, alt: "Elenco saludando al final de una función" },
+/**
+ * Mosaico tipo bento: cada celda ocupa 1 o 2 columnas/filas de una grilla
+ * de alto fijo por fila, según la orientación real de la foto (retrato
+ * 3:4 → celda alta; horizontal 3:2 → celda ancha) en vez de una grilla
+ * pareja de cuadrados. `grid-auto-flow: dense` (ver estilo del contenedor)
+ * rellena los huecos que deja esa mezcla de tamaños. Repetir fotos acá es
+ * intencional — no hay suficientes fotos distintas todavía para una
+ * grilla grande sin repetir, y el cliente lo pidió así.
+ */
+const tiles: { src: string; alt: string; col: 1 | 2; row: 1 | 2 }[] = [
+  { src: photo.ensembleBlackLiftsBrick, alt: "Elenco completo en escena, levantadas, pared de ladrillo", col: 2, row: 2 },
+  { src: photo.venueCrestPerformance, alt: "La compañía bailando en una presentación en vivo", col: 2, row: 1 },
+  { src: photo.coupleWindowGuitar, alt: "Pareja principal en una escena de estudio", col: 1, row: 2 },
+  { src: photo.stageDipBrick, alt: "Pareja en escena, pared de ladrillo y mesas de cabaret", col: 1, row: 1 },
+  { src: photo.awardsCeremony, alt: "Entrega de un premio a la compañía", col: 1, row: 1 },
+  { src: photo.coupleEmbraceBlueCredit, alt: "Pareja en un abrazo dramático, luz azul", col: 1, row: 2 },
+  { src: photo.venueCrestLineup, alt: "Elenco saludando al final de una función", col: 2, row: 1 },
+  { src: photo.ensemblePastelKicks, alt: "Elenco en movimiento, vestuario a cuadros y pastel", col: 1, row: 2 },
+  { src: photo.coupleWindowSeated, alt: "Pareja sentada en el vano de una ventana", col: 1, row: 1 },
+  { src: photo.stageDipBrick, alt: "Pareja en escena, pared de ladrillo y mesas de cabaret", col: 1, row: 1 },
+  { src: photo.awardsCeremony, alt: "Entrega de un premio a la compañía", col: 2, row: 1 },
+  { src: photo.coupleWindowGuitar, alt: "Pareja principal en una escena de estudio", col: 1, row: 2 },
 ];
 
-/**
- * Galería con fotografía real de la compañía (no un embed de Instagram:
- * ver auditoría — un feed en vivo requeriría elegir proveedor y mantener
- * credenciales). Seguir en Instagram queda como link secundario, no como
- * la promesa principal de la sección.
- */
+const colClass: Record<1 | 2, string> = { 1: "col-span-1", 2: "col-span-2" };
+const rowClass: Record<1 | 2, string> = { 1: "row-span-1", 2: "row-span-2" };
+
+/** Galería con fotografía real de la compañía, en mosaico. Seguir en Instagram queda como link secundario. */
 export function GalleryA() {
   return (
     <div className="px-6 md:px-14 lg:px-20 py-20 md:py-28" style={{ background: color.nocheDeep, color: color.hueso }}>
@@ -60,19 +67,25 @@ export function GalleryA() {
           </a>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4" style={{ gap: 8 }}>
+        <div
+          className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[150px] sm:auto-rows-[190px]"
+          style={{ gap: 8, gridAutoFlow: "dense" }}
+        >
           {tiles.map((tile, i) => (
-            <Reveal key={tile.src} delay={i * 50}>
-              <div className="group" style={{ position: "relative", display: "block", aspectRatio: "1 / 1", overflow: "hidden" }}>
-                <Image
-                  src={tile.src}
-                  alt={tile.alt}
-                  fill
-                  className="transition-transform duration-500 ease-out group-hover:scale-110"
-                  style={{ objectFit: "cover" }}
-                  sizes="25vw"
-                />
-              </div>
+            <Reveal
+              key={`${tile.src}-${i}`}
+              delay={Math.min(i * 40, 320)}
+              className={`group ${colClass[tile.col]} ${rowClass[tile.row]}`}
+              style={{ position: "relative", overflow: "hidden" }}
+            >
+              <Image
+                src={tile.src}
+                alt={tile.alt}
+                fill
+                className="transition-transform duration-500 ease-out group-hover:scale-110"
+                style={{ objectFit: "cover" }}
+                sizes="(min-width: 640px) 25vw, 50vw"
+              />
             </Reveal>
           ))}
         </div>
