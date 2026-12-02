@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { color, font } from "@/design/tokens";
 import { milestones } from "@/content/history";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { Reveal } from "@/components/ui/reveal";
 
 const monthNames = [
@@ -86,7 +85,6 @@ export function TimelineA() {
   return (
     <div className="px-6 md:px-14 lg:px-20 py-20 md:py-28" style={{ background: color.hueso, color: color.noche }}>
       <div className="mx-auto max-w-[1100px]">
-        <Eyebrow color={color.furia}>Tango Furia Company</Eyebrow>
         <h1
           style={{
             margin: 0,

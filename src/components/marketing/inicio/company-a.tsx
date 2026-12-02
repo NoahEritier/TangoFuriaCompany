@@ -28,7 +28,7 @@ export function CompanyA() {
         <Reveal>
           <Eyebrow marginBottom={28}>La compañía</Eyebrow>
           <h2 style={{ margin: 0, maxWidth: 480, fontFamily: font.display, fontWeight: 320, fontSize: "clamp(26px, 3.2vw, 38px)", lineHeight: 1.1, letterSpacing: "-.01em", color: color.hueso }}>
-            Veinte años, un escenario que no para de crecer
+            Veinte años, de Mar del Plata al mundo
           </h2>
           <p style={{ margin: "28px 0 18px", maxWidth: 480, fontFamily: font.body, fontSize: 16, lineHeight: 1.7, color: "rgba(243,237,228,.74)" }}>
             Dirigida por Emmanuel Marín, con co-dirección de Lola Gutiérrez Rey —subcampeones del

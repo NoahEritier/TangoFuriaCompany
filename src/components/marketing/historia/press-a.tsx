@@ -21,7 +21,7 @@ export function PressA() {
         <div style={{ maxWidth: 620, marginBottom: 48 }}>
           <Eyebrow>En los medios</Eyebrow>
           <h2 style={{ margin: 0, fontFamily: font.display, fontWeight: 320, fontSize: "clamp(26px, 3.4vw, 38px)", lineHeight: 1.08, letterSpacing: "-.01em" }}>
-            Lo que dice la prensa de Mar del Plata
+            Cada nota, con fecha y fuente
           </h2>
         </div>
 
